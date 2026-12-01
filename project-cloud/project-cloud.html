@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Sani | Cloud Support Lab</title>
+<style>
+:root{
+  --bg:#f2f5f9; --surface:#ffffff; --ink:#14213d; --muted:#51607a;
+  --line:#d3dbe8; --blue:#2456d6; --ok:#1d7a4a; --ok-bg:#e1f3e9;
+  --down:#b8321f; --down-bg:#fbe7e3; --code-bg:#14213d; --code-ink:#e8eefc;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1626; --surface:#16213a; --ink:#e8eefc; --muted:#9aa8c4;
+    --line:#2a3858; --blue:#7ea2ff; --ok:#5fd394; --ok-bg:#12332a;
+    --down:#ff8b7a; --down-bg:#3a1c1c; --code-bg:#0a1020; --code-ink:#dbe6ff;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;font-size:17px}
+main{max-width:760px;margin:0 auto;padding:56px 20px 80px}
+h1{font-size:clamp(2rem,6vw,3.1rem);line-height:1.08;margin:0 0 18px;letter-spacing:-.02em}
+h2{font-size:1.45rem;margin:56px 0 6px;letter-spacing:-.01em}
+h3{font-size:1.05rem;margin:0}
+p{margin:0 0 14px;max-width:62ch}
+.lead{font-size:1.15rem;color:var(--muted);max-width:56ch}
+.sub{color:var(--muted);margin-bottom:22px}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+
+.status-bar{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);
+  background:var(--surface);border-radius:999px;font-size:.92rem}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok)}
+
+.lab{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:18px}
+.lab div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.lab b{display:block;margin-bottom:2px}
+.lab span{color:var(--muted);font-size:.95rem}
+
+.ticket{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--down);
+  border-radius:10px;margin:14px 0}
+.ticket[open]{border-left-color:var(--ok)}
+.ticket summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;
+  justify-content:space-between;align-items:center;gap:14px}
+.ticket summary::-webkit-details-marker{display:none}
+.badge{font-size:.85rem;padding:3px 10px;border-radius:999px;white-space:nowrap;
+  background:var(--down-bg);color:var(--down)}
+.ticket[open] .badge{background:var(--ok-bg);color:var(--ok)}
+.ticket[open] .badge::before{content:"Resolved"}
+.ticket:not([open]) .badge::before{content:"Open: tap to read"}
+.body{padding:2px 18px 18px;border-top:1px solid var(--line)}
+.row{margin-top:14px}
+.row strong{display:block;font-size:.95rem;margin-bottom:2px}
+.row p{margin:0;color:var(--muted)}
+pre{margin:6px 0 0;padding:12px 14px;background:var(--code-bg);color:var(--code-ink);
+  border-radius:8px;overflow-x:auto;font:.9rem/1.5 Consolas,"Cascadia Mono",Menlo,monospace}
+
+ul.skills{padding:0;margin:14px 0 0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+ul.skills li{padding:6px 12px;border:1px solid var(--line);background:var(--surface);border-radius:8px;font-size:.95rem}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>I find out why a website is down, and I fix it.</h1>
+  <p class="lead">I’m Muhammad Sani, a customer support professional from Kaduna, Nigeria, moving into cloud support. This page is served from a Linux server I built and broke on purpose to learn how to troubleshoot it.</p>
+  <div class="status-bar">
+    <span class="pill"><span class="dot" aria-hidden="true"></span>This page is running on Nginx</span>
+    <span class="pill">3 years in fintech and trading support</span>
+  </div>
+</header>
+
+<section>
+  <h2>The lab I built</h2>
+  <p class="sub">A small practice server on my own laptop, using the same parts a cloud provider runs.</p>
+  <div class="lab">
+    <div><b>Ubuntu Server 26.04 LTS</b><span>Virtual machine in VirtualBox</span></div>
+    <div><b>Nginx</b><span>Web server for this page</span></div>
+    <div><b>UFW firewall</b><span>Only ports 22 and 80 open</span></div>
+    <div><b>SSH from Windows</b><span>Port forwarding 2222 to 22</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Incident log</h2>
+  <p class="sub">Each ticket is a problem I created or hit, then diagnosed and fixed. Tap a ticket to read it.</p>
+
+  <details class="ticket">
+    <summary><h3>Website down: Nginx stopped</h3><span class="badge"></span></summary>
+    <div class="body">
+      <div class="row"><strong>Issue</strong><p>The website would not load.</p></div>
+      <div class="row"><strong>Symptoms</strong><p>The browser showed “connection refused” on port 8080 straight away.</p></div>
+      <div class="row"><strong>Diagnosis</strong><p>The service was not running.</p><pre>systemctl status nginx --no-pager
+# Active: inactive (dead)</pre></div>
+      <div class="row"><strong>Fix</strong><pre>sudo systemctl start nginx</pre></div>
+    </div>
+  </details>
+
+  <details class="ticket">
+    <summary><h3>Website hangs: firewall blocking port 80</h3><span class="badge"></span></summary>
+    <div class="body">
+      <div class="row"><strong>Issue</strong><p>The page timed out instead of refusing the connection.</p></div>
+      <div class="row"><strong>Symptoms</strong><p>The browser hung. Nginx looked healthy and <code>curl localhost</code> worked from inside the server.</p></div>
+      <div class="row"><strong>Diagnosis</strong><p>The service was fine, so I checked the firewall and found no rule for port 80.</p><pre>sudo ufw status</pre></div>
+      <div class="row"><strong>Fix</strong><pre>sudo ufw allow 80/tcp</pre></div>
+    </div>
+  </details>
+
+  <details class="ticket">
+    <summary><h3>SSH connection reset</h3><span class="badge"></span></summary>
+    <div class="body">
+      <div class="row"><strong>Issue</strong><p>I could not log in from PowerShell.</p></div>
+      <div class="row"><strong>Symptoms</strong><p><code>kex_exchange_identification: Connection reset</code></p></div>
+      <div class="row"><strong>Diagnosis</strong><p>The web port forward worked, so the network path was fine. The SSH service showed inactive, but its socket was active, which is how Ubuntu starts SSH on demand.</p><pre>systemctl status ssh</pre></div>
+      <div class="row"><strong>Fix</strong><pre>sudo systemctl restart ssh.socket</pre></div>
+    </div>
+  </details>
+
+  <details class="ticket">
+    <summary><h3>“No space left” on a disk that was not full</h3><span class="badge"></span></summary>
+    <div class="body">
+      <div class="row"><strong>Issue</strong><p>Creating a 2 GB test file failed.</p></div>
+      <div class="row"><strong>Symptoms</strong><p><code>fallocate failed: No space left on device</code>, even though the main disk was about 15% used.</p></div>
+      <div class="row"><strong>Diagnosis</strong><p>Each mounted filesystem has its own limit, so I checked the path that was failing.</p><pre>df -h /tmp
+df -h /</pre></div>
+      <div class="row"><strong>Fix</strong><p>Wrote the file to the main disk instead, then deleted it.</p><pre>fallocate -l 2G ~/big.file
+rm ~/big.file</pre></div>
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2>What I can do</h2>
+  <ul class="skills">
+    <li>Linux command line</li>
+    <li>Nginx basics</li>
+    <li>Firewalls and ports</li>
+    <li>SSH and file transfer</li>
+    <li>Reading logs</li>
+    <li>HTTP status codes</li>
+    <li>DNS checks</li>
+    <li>Users and permissions</li>
+    <li>Customer support (Intercom, Freshdesk)</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Next</h2>
+  <p>Repeating this lab on an AWS EC2 instance, then studying for the AWS Cloud Practitioner certification.</p>
+</section>
+
+<footer>
+  Contact: aliyusani9791@gmail.com        <a href="https://www.linkedin.com/in/aliyu-muhammad-sani-94b786380" target="_blank" rel="noopener"> My linkedin </a>
+
+</footer>
+
+</main>
+</body>
+</html>
